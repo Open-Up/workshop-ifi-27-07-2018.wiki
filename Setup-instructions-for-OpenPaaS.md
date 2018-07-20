@@ -18,6 +18,7 @@ git clone https://ci.linagora.com/linagora/lgs/openpaas/esn.git
 ```
 
 2. Run OpenPaaS
+
 Go to source code folder and run:
 
 ```bash
