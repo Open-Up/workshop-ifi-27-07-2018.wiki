@@ -1,5 +1,7 @@
 # Setup instructions for OpenPaaS
 
+If you get stuck at any step, have a quick look at [F.A.Q](https://github.com/Open-Up/workshop-ifi-27-07-2018/wiki/Setup-instructions-for-OpenPaaS#faq) part.
+
 ## I. Prepare.
 
 ### [Docker](https://www.docker.com/)
@@ -112,16 +114,7 @@ Once populated, you should be able to log into the OpenPaaS instance using user 
 ​
 
 Open `http://localhost:8080` with your browser and login with `admin@open-paas.org/secret`
-​
 
-### James
-#### Run docker service
-
-```bash
-docker run -d --name elasticsearch elasticsearch:2.3.2
-docker run -d --name cassandra cassandra:2.2.3
-docker run -d --hostname localhost -p 80:80 -p 25:25 -p "143:143" --link cassandra:cassandra --link elasticsearch:elasticsearch --name james linagora/james-project:latest
-```
 
 ## F.A.Q.
 
