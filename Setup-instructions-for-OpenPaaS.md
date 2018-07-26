@@ -1,6 +1,6 @@
 # Setup instructions for OpenPaaS
 
-If you get stuck at any step, have a quick look at [F.A.Q](https://github.com/Open-Up/workshop-ifi-27-07-2018/wiki/Setup-instructions-for-OpenPaaS#faq) part.
+If you encounter errors, have a quick look at [F.A.Q](https://github.com/Open-Up/workshop-ifi-27-07-2018/wiki/Setup-instructions-for-OpenPaaS#faq) part.
 
 ## I. Preparation.
 
@@ -12,7 +12,7 @@ Follow [Manage Docker as a non-root user](https://docs.docker.com/install/linux/
 
 ### [Git](https://git-scm.com/)
 
-### Node js
+### NodeJs
 
 - Install nvm: following [here](https://github.com/creationix/nvm#installation)
 - Install node 8:
