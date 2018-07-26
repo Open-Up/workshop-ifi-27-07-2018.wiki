@@ -2,13 +2,13 @@
 
 If you get stuck at any step, have a quick look at [F.A.Q](https://github.com/Open-Up/workshop-ifi-27-07-2018/wiki/Setup-instructions-for-OpenPaaS#faq) part.
 
-## I. Prepare.
+## I. Preparation.
 
 ### [Docker](https://www.docker.com/)
 ​
-Follow documentation [here](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/) to install docker.
+Follow documentation [here](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/) for installing docker.
 
-Follow [Manage Docker as a non-root user](https://docs.docker.com/install/linux/linux-postinstall/) part to run docker without root requirement.
+Follow [Manage Docker as a non-root user](https://docs.docker.com/install/linux/linux-postinstall/) to run docker without root requirement.
 
 ### [Git](https://git-scm.com/)
 
@@ -29,14 +29,14 @@ The following packages are for Ubuntu. If you are using other distributions of L
 
 ```bash
     sudo apt-get install build-essential python-setuptools graphicsmagick graphicsmagick-imagemagick-compat libcairo2-dev libpango1.0-dev libgif-dev
- ```
+```
 
 ### Install the npm dependency
 ```bash
 npm install -g mocha grunt-cli bower karma-cli
 ```
 ​
-## II. Install
+## II. Installation
     
 ### Clone OpenPaaS project
 ​
@@ -44,9 +44,9 @@ npm install -g mocha grunt-cli bower karma-cli
 git clone https://ci.linagora.com/linagora/lgs/openpaas/esn.git
 ```
  
-### Create/ start/ stop service
+### Initiate services
 ​
-Create and run docker services (for the first time):
+Create and start docker containers for the required services:
 ​
 ```bash
 docker run -d --name esn-elas -p 9200:9200 elasticsearch:2.3.2
@@ -56,20 +56,17 @@ docker run -d --name esn-rabbit -p 5672:5672 rabbitmq:3.6.5-management
 docker run --name esn-sabre -d -p 8001:80 -e "SABRE_MONGO_HOST=172.17.0.1" -e "ESN_MONGO_HOST=172.17.0.1" -e "ESN_HOST=172.17.0.1" -e "AMQP_HOST=172.17.0.1"  linagora/esn-sabre
 ```
 
-Stop services:
+And then during the development process, you can start or stop the services by:
 
 ```bash
+# To stop
 docker stop esn-elas esn-mongo esn-redis esn-rabbit esn-sabre
-```
-​
-Start services: 
-
-```bash
-​docker start esn-elas esn-mongo esn-redis esn-rabbit esn-sabre
+# To start
+docker start esn-elas esn-mongo esn-redis esn-rabbit esn-sabre
 ```
 
 ### Go to the ESN project directory and install project dependencies
-*Note*: You need to run the following commands as a normal user (No sudo and root permissions).
+*Note*: You are expected to run the following commands as a normal user (Not as root user).
 
 ```bash
    cd esn
@@ -95,9 +92,7 @@ $ node ./bin/cli elasticsearch -t users -i user.idx
 - t (--type): Defines the type of index. When not set, it will create all the required indexes.
 - i (--index): Defines the index to create. When not set, it will be built from type(Eg: if the type is __users__ then the index is __users.idx__.
 
-- **populate**
-
-It will populate the MongoDB database with initial required data to use OpenPaaS.
+- **populate sample user accounts**
 
 ```bash
 $ node ./bin/cli populate
@@ -141,7 +136,7 @@ Try to reinstall them
 
 ```bash
 rm -rf node_modules/
-npm install
+npm i
 ```
 
 > The docker containers port already taken by other services
